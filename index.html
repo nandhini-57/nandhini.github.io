@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nandhini | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#1e1e22;
+  --card:#2a2a30;
+  --text:#e6e6e6;
+  --muted:#b8b8b8;
+  --accent:#ff6fae;
+  --accent2:#6f9bff;
+  --border:#3a3a40;
+}
+.light{
+  --bg:#f4f4f6;
+  --card:#ffffff;
+  --text:#1e1e22;
+  --muted:#555;
+  --accent:#ff5c9a;
+  --accent2:#4b6cff;
+  --border:#ddd;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+section{
+  padding:80px 6%;
+  opacity:0;
+  transform:translateY(40px);
+  transition:.9s ease;
+}
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+section.blink{
+  animation:blink .6s ease;
+}
+@keyframes blink{
+  50%{box-shadow:0 0 40px rgba(255,111,174,.7)}
+}
+
+h1,h2{font-family:'Playfair Display',serif;color:var(--accent)}
+h1{font-size:44px}
+h2{font-size:30px;margin-bottom:18px}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;width:100%;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  padding:12px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+nav a:hover{color:var(--accent)}
+.toggle{cursor:pointer;color:var(--accent)}
+
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:center;
+}
+
+/* TYPING TEXT */
+#typing{
+  color:var(--muted);
+  min-height:24px;
+  margin-top:10px;
+}
+
+/* RESUME BUTTON */
+.resume-btn{
+  display:inline-block;
+  margin-top:18px;
+  padding:14px 28px;
+  border-radius:30px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  box-shadow:0 0 28px rgba(111,155,255,.6);
+  transition:.4s;
+}
+.resume-btn:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 0 40px rgba(255,111,174,.9);
+}
+
+/* CARDS */
+.card,.project,.cert,.skill-group{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+  transition:.4s;
+}
+.card:hover,.project:hover,.cert:hover,.skill-group:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 40px rgba(0,0,0,.45);
+}
+
+/* EDUCATION */
+.timeline{
+  border-left:3px solid var(--accent);
+  padding-left:20px;
+}
+.node{
+  margin-bottom:18px;
+  position:relative;
+}
+.node::before{
+  content:'';
+  position:absolute;
+  left:-27px;top:22px;
+  width:12px;height:12px;
+  background:var(--accent);
+  border-radius:50%;
+}
+
+/* SKILLS */
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+.skill-group b{color:var(--accent)}
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:20px;
+}
+.project ul{
+  margin-top:10px;
+  padding-left:18px;
+  color:var(--muted);
+}
+
+/* CERTS */
+.certs{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+}
+.cert{border-left:4px solid var(--accent)}
+
+/* CONTACT */
+.contact-icons{
+  display:flex;
+  justify-content:center;
+  gap:26px;
+}
+.contact-icons a{
+  width:60px;height:60px;
+  border-radius:50%;
+  background:var(--card);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  color:var(--accent);
+  transition:.4s;
+}
+.contact-icons a:hover{
+  background:var(--accent);
+  color:#fff;
+  transform:scale(1.2);
+  box-shadow:0 0 35px rgba(255,111,174,.8);
+}
+
+/* CURSOR GLOW */
+.cursor{
+  position:fixed;
+  width:25px;height:25px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,var(--accent),transparent 60%);
+  mix-blend-mode:screen;
+  transform:translate(-50%,-50%);
+  z-index:2000;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .timeline{border-left:none}
+  .node::before{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<nav>
+  <strong>Nandhini</strong>
+  <div>
+    <a href="#about" onclick="blink('about')">About</a>
+    <a href="#education" onclick="blink('education')">Education</a>
+    <a href="#skills" onclick="blink('skills')">Skills</a>
+    <a href="#projects" onclick="blink('projects')">Projects</a>
+    <a href="#certs" onclick="blink('certs')">Certifications</a>
+    <a href="#contact" onclick="blink('contact')">Contact</a>
+    <span class="toggle" onclick="toggleTheme()">🌓</span>
+  </div>
+</nav>
+
+<section class="hero show">
+  <div>
+    <h1>Nandhini</h1>
+    <div id="typing"></div>
+    <a href="resume_nandhini.pdf" target="_blank" class="resume-btn">View Resume</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="card">
+    <h2>Professional Summary</h2>
+    <p style="color:var(--muted)">
+      Computer Science Engineering graduate with strong interest in
+      web technologies, data analytics, and IoT systems. I enjoy building
+      interactive, efficient, and scalable solutions.
+    </p>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="timeline">
+    <div class="node card">
+      <b>B.E – Computer Science Engineering</b><br>
+      Anand Institute of Higher Technology<br>
+      CGPA: 8.56
+    </div>
+    <div class="node card">
+      <b>Higher Secondary Education</b><br>
+      Government Girls Higher Secondary School<br>
+      80.3%
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <div class="skill-group"><b>Languages</b><br>Python, C, HTML, CSS, JavaScript</div>
+    <div class="skill-group"><b>Frameworks & Libraries</b><br>Flask, React, NumPy, Pandas, Matplotlib, Power BI, MS Excel</div>
+    <div class="skill-group"><b>Tools</b><br>Git, GitHub, Jupyter Notebook, VS Code</div>
+    <div class="skill-group"><b>Databases</b><br>MySQL, MongoDB</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project">
+      <b>T-Section Road Safety Management System</b>
+      <ul>
+        <li>ESP32-based adaptive traffic control</li>
+        <li>Real-time vehicle detection using ultrasonic sensors</li>
+      </ul>
+    </div>
+    <div class="project">
+      <b>Hospital Management System</b>
+      <ul>
+        <li>Patient, doctor, appointment & billing modules</li>
+        <li>Web-based workflow optimization</li>
+      </ul>
+    </div>
+    <div class="project">
+      <b>Hand Gesture Recognition</b>
+      <ul>
+        <li>MediaPipe-based real-time gesture detection</li>
+        <li>Live video feed visualization</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <h2>Certifications</h2>
+  <div class="certs">
+    <div class="cert">Basics of DevOps – Intellipaat (Aug 2025)</div>
+    <div class="cert">TCS iON Career Edge – Young Professional (Aug 2025)</div>
+    <div class="cert">Basic Python – Educba (Jul 2025)</div>
+    <div class="cert">MongoDB Basics – MongoDB (Jun 2025)</div>
+    <div class="cert">Data Fundamentals – IBM (Sep 2025)</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Connect</h2>
+  <div class="contact-icons">
+    <a href="mailto:nandhini0n0@gmail.com"><i class="fas fa-envelope"></i></a>
+    <a href="tel:+917305318401"><i class="fas fa-phone"></i></a>
+    <a href="https://www.linkedin.com/in/nandhini-e-6556a4376" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://github.com/nandhini-57" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://www.instagram.com/n4n_dhinii" target="_blank"><i class="fab fa-instagram"></i></a>
+  </div>
+</section>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle('light');
+}
+
+function blink(id){
+  const el=document.getElementById(id);
+  el.classList.add('blink');
+  setTimeout(()=>el.classList.remove('blink'),600);
+}
+
+const sections=document.querySelectorAll("section");
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting)e.target.classList.add("show");});
+},{threshold:.2});
+sections.forEach(s=>observer.observe(s));
+
+const text="Computer Science Engineer | Web Developer | Data Analyst";
+let i=0;
+setInterval(()=>{
+  document.getElementById("typing").textContent=text.slice(0,i++);
+  if(i>text.length)i=0;
+},120);
+
+const cursor=document.querySelector(".cursor");
+window.addEventListener("mousemove",e=>{
+  cursor.style.left=e.clientX+"px";
+  cursor.style.top=e.clientY+"px";
+});
+</script>
+
+</body>
+</html>
